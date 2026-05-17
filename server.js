@@ -1,9 +1,12 @@
 const express = require("express");
-const app = express();
+const todoRouter = require("./routes/todo.routes");
+const pool = require("./db");
 
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-const pool = require("./db");
+app.use(express.json());
+app.use("/todo", todoRouter);
 
 pool.query(`
 CREATE TABLE IF NOT EXISTS todo (
