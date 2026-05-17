@@ -1,14 +1,14 @@
 const express = require('express');
-const bodyParser = require('body-parser');
-const todoRouter = require();
-const dotenv = require('dotenv');
+const todoRouter = require('./routes/todo.routes');
+require('dotenv').config();
+
 const app = express();
 
-app.use(bodyParser.json());
+app.use(express.json());
+app.use('/todo', todoRouter);
 
+const PORT = process.env.PORT || 3000;
 
-app.use('/', );
-
-app.listen(, () => {
-    console.log('Server is running on Port 3000.');
+app.listen(PORT, () => {
+  console.log(`Server is running on Port ${PORT}.`);
 });
